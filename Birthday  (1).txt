@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Rizzka</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --deep-rose: #ffc3a0;
+            --text-color: #5d4037;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(to bottom, var(--primary-pink), var(--deep-rose));
+            color: var(--text-color);
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            animation: float 6s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Photo/Memory Section */
+        .memory-card {
+            background: white;
+            margin: 20px auto;
+            width: 85%;
+            max-width: 400px;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+        }
+
+        .memory-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Message Section */
+        .message-box {
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            margin-top: 50px;
+        }
+
+        .love-letter {
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        /* Countdown/Footer */
+        footer {
+            padding: 50px 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.8rem; }
+            .subtitle { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heart-container"></div>
+
+    <header>
+        <div class="subtitle">Happy Birthday</div>
+        <h1>Rizzka</h1>
+        <p>My today, my tomorrow, and my forever.</p>
+        <div class="memory-card">
+            <img src="https://images.unsplash.com/photo-1518133835878-5a93cc3f89e5?auto=format&fit=crop&w=500&q=80" alt="Beautiful Moment">
+            <p>Your smile is my favorite view.</p>
+        </div>
+    </header>
+
+    <section class="message-box">
+        <div class="love-letter">
+            <p>To my dearest Rizzka,</p>
+            <p>On this special day, I want you to know how much you mean to me. You aren't just my girlfriend; you are my best friend, my peace, and my greatest adventure.</p>
+            <p>Every moment with you feels like a beautiful dream I never want to wake up from. May your year be as bright and beautiful as your heart.</p>
+            <p>I love you more than words can ever express.</p>
+        </div>
+    </section>
+
+    <footer>
+        Forever Yours ❤️
+    </footer>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.getElementById('heart-container').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 4000);
+    </script>
+</body>
+</html>
